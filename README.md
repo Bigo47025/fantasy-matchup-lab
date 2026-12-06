@@ -1,23 +1,26 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Fantasy Matchup Lab banner" width="100%">
+<a href="https://bigo47025.github.io/fantasy-matchup-lab/"><img src="docs/hero.png" alt="Fantasy Matchup Lab screenshot" width="100%"></a>
 
-[![Live](https://img.shields.io/badge/Live_app-GitHub_Pages-31d17c?style=flat-square)](https://bigo47025.github.io/fantasy-matchup-lab/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-no_build_step-f7df1e?style=flat-square)](model.js)
-[![Python](https://img.shields.io/badge/Refresh_script-Python_3_stdlib-3776ab?style=flat-square)](scripts/refresh_data.py)
-[![License](https://img.shields.io/badge/Code-MIT-lightgrey?style=flat-square)](LICENSE)
+# Fantasy Matchup Lab
 
-**A decision aid, not advice. No guarantees. Unofficial fan project, not affiliated with the NFL, ESPN or Sleeper.**
+**Grades every fantasy football player 0-100 by matchup so start/sit calls are easier to reason about.**
+
+<a href="https://bigo47025.github.io/fantasy-matchup-lab/"><img alt="Live demo" src="https://img.shields.io/badge/Live_demo-open-22c55e?style=for-the-badge&logo=githubpages&logoColor=white"></a>
+<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
+<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white">
+<img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white">
+<a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-3fb950?style=for-the-badge"></a>
+
+### [Open the live app →](https://bigo47025.github.io/fantasy-matchup-lab/)
 
 </div>
 
+**A decision aid, not advice. No guarantees. Unofficial fan project, not affiliated with the NFL, ESPN or Sleeper.**
+
 Fantasy Matchup Lab gives every NFL fantasy player a **0-100 matchup grade** for the week, with a plain-English reason. It ranks your roster by position, settles "who do I start?" between 2-3 players, lets you drag what-if sliders (a WR1 is out, bad weather, a different game script) and watch the rankings move, and compares trades by rest-of-season value.
 
-**[Open the live app](https://bigo47025.github.io/fantasy-matchup-lab/)** (works on a phone)
-
-![Start/sit rankings with factor bars and a "why this grade" explanation](docs/rankings.png)
-
-## What you can do
+## Features
 
 | Tab | What it does |
 | --- | --- |
@@ -30,15 +33,17 @@ Fantasy Matchup Lab gives every NFL fantasy player a **0-100 matchup grade** for
 Your roster is stored only in your own browser (`localStorage`). Nothing is sent anywhere.
 
 <p>
-<img src="docs/compare.png" alt="Head-to-head compare of three receivers" width="49%">
-<img src="docs/scenario.png" alt="Scenario sliders with baseline vs scenario rankings" width="49%">
+<img src="docs/screenshots/compare.png" alt="Head-to-head compare of three receivers" width="49%">
+<img src="docs/screenshots/scenario.png" alt="Scenario sliders with baseline vs scenario rankings" width="49%">
 </p>
 <p>
-<img src="docs/trade.png" alt="Trade tool showing value over replacement" width="49%">
-<img src="docs/mobile.png" alt="Mobile layout" width="30%">
+<img src="docs/screenshots/trade.png" alt="Trade tool showing value over replacement" width="49%">
+<img src="docs/screenshots/mobile.png" alt="Mobile layout" width="30%">
 </p>
 
-## How the grade is built
+## How it works
+
+### How the grade is built
 
 Each factor is scored 0-100, then combined with these weights. A factor with no public data is dropped and the rest are re-weighted (the player card says what was left out).
 
@@ -55,7 +60,78 @@ Each factor is scored 0-100, then combined with these weights. A factor with no 
 
 **Trade value:** for each remaining week, baseline points per game (half season, half last 4) × a matchup multiplier (the opponent's points-allowed ratio, shrunk halfway to 1). Then it subtracts a replacement-level player (QB13, RB30, WR30, TE13, K13, D/ST13 in a 12-team league). Healthy and same role are assumed.
 
-## Data sources (public, no API key)
+## Tech
+
+- JavaScript
+- Python
+- GitHub Actions
+- No build step, no framework, no server: static files on GitHub Pages
+
+## Run locally
+
+```sh
+git clone https://github.com/Bigo47025/fantasy-matchup-lab.git
+cd fantasy-matchup-lab
+```
+
+No build step and no packages. Any static server works (the page uses ES modules, so it must be served, not opened as a file).
+
+```bash
+python3 -m http.server 8000     # then open http://localhost:8000
+python3 scripts/refresh_data.py # optional: refresh the data snapshot
+node --test                     # model and parser tests (Node 20+)
+python3 -m unittest discover tests
+```
+
+## Project structure
+
+```text
+fantasy-matchup-lab/
+├── assets/
+│   ├── css/  # styles
+│   │   └── styles.css  # The interface
+│   ├── img/  # icons and images
+│   │   ├── banner.svg
+│   │   └── icon.svg
+│   └── js/  # app code
+│       ├── app.js  # The interface
+│       ├── live.js  # Runtime ESPN and Sleeper calls, with the snapshot as fallback
+│       └── model.js  # The whole scoring model: grades, rankings, scenarios, trade value.…
+├── data/  # data files the app reads
+│   └── snapshot.json  # Cached data (about 370 KB)
+├── docs/
+│   ├── screenshots/  # screenshots used in this README
+│   │   ├── compare.png
+│   │   ├── mobile.png
+│   │   ├── rankings.png
+│   │   ├── scenario.png
+│   │   ├── start-sit.png
+│   │   └── trade.png
+│   ├── hero.png  # README hero image
+│   └── social-preview.png  # 1280×640 link preview image
+├── scripts/
+│   └── refresh_data.py  # Rebuilds the snapshot from the public endpoints
+├── tests/  # Model checks (node --test) and refresh-script checks (unittest)
+│   ├── model.test.js
+│   └── test_refresh.py
+├── index.html  # the page (GitHub Pages serves it from the repo root)
+├── LICENSE  # MIT
+├── package.json
+└── README.md
+```
+
+## Notes and limits
+
+### Honest limits
+
+- It is a simple, transparent model, not a forecast. A high grade means a favorable situation. It does not know about game-day inactives, coaching changes or the weather after ESPN's forecast.
+- Grades describe the *situation*. A depth player with a great matchup can outrank a star with a hard one, so look at the form and source-projection numbers on each card too.
+- Only completed games count as stats, and a player with no games this season can't be graded.
+- Data is third-party and can be wrong or late.
+
+## Credits and sources
+
+### Data sources (public, no API key)
 
 | Source | Used for | Endpoint |
 | --- | --- | --- |
@@ -67,39 +143,12 @@ Each factor is scored 0-100, then combined with these weights. A factor with no 
 
 **Snapshot refresh:** `python3 scripts/refresh_data.py` rebuilds `data/snapshot.json`. The GitHub Action in `.github/workflows/refresh-data.yml` runs it every morning from September to January, runs the tests, and commits the file if it changed.
 
-### What is *not* in the model
+#### What is *not* in the model
 
 No public free source gives these, so they are left out rather than guessed: air-yards share, route participation, red-zone target share, offensive-line or cornerback matchups, and live injury reports after the snapshot time. The snapshot's injury status is shown as a tag; check an official injury report before lock.
 
-## Run it yourself
-
-No build step and no packages. Any static server works (the page uses ES modules, so it must be served, not opened as a file).
-
-```bash
-python3 -m http.server 8000     # then open http://localhost:8000
-python3 scripts/refresh_data.py # optional: refresh the data snapshot
-node --test                     # model and parser tests (Node 20+)
-python3 -m unittest discover tests
-```
-
-## Files
-
-| File | What it does |
-| --- | --- |
-| `index.html`, `styles.css`, `app.js` | The interface |
-| `model.js` | The whole scoring model: grades, rankings, scenarios, trade value. Pure functions, runs in the browser and in Node |
-| `live.js` | Runtime ESPN and Sleeper calls, with the snapshot as fallback |
-| `data/snapshot.json` | Cached data (about 370 KB) |
-| `scripts/refresh_data.py` | Rebuilds the snapshot from the public endpoints |
-| `tests/` | Model checks (`node --test`) and refresh-script checks (`unittest`) |
-
-## Honest limits
-
-- It is a simple, transparent model, not a forecast. A high grade means a favorable situation. It does not know about game-day inactives, coaching changes or the weather after ESPN's forecast.
-- Grades describe the *situation*. A depth player with a great matchup can outrank a star with a hard one, so look at the form and source-projection numbers on each card too.
-- Only completed games count as stats, and a player with no games this season can't be graded.
-- Data is third-party and can be wrong or late.
-
 ## License
+
+Released under the [MIT License](LICENSE).
 
 MIT. See [LICENSE](LICENSE).

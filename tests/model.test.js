@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildModel, FORMATS, POS } from "../model.js";
-import { parseScoreboard, impliedScores } from "../live.js";
+import { buildModel, FORMATS, POS } from "../assets/js/model.js";
+import { parseScoreboard, impliedScores } from "../assets/js/live.js";
 
 const snap = JSON.parse(readFileSync(new URL("../data/snapshot.json", import.meta.url)));
 const M = buildModel(snap);
