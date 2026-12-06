@@ -181,8 +181,13 @@ function playerRow(res, n, tagText) {
       h("details", {}, h("summary", {}, "Why this grade"), h("p", { class: "why" }, res.why))));
 }
 function emptyRoster() {
-  return h("div", { class: "empty" }, "Add players above, or ",
-    h("button", { class: "btn small", type: "button", onclick: () => { state.roster = sampleRoster(); save(); render(); } }, "load a sample roster"), ".");
+  return h("div", { class: "empty" },
+    h("p", {}, "Add players above, or ",
+      h("button", { class: "btn small", type: "button", onclick: () => { state.roster = sampleRoster(); save(); render(); } }, "load a sample roster"), "."),
+    h("ul", { class: "empty-points" },
+      h("li", {}, h("b", {}, "A grade for every player. "), "Out of 100, so start / sit calls are easy to read."),
+      h("li", {}, h("b", {}, "The reasons. "), "Matchup, recent form, usage and the expected game score, each shown as a bar."),
+      h("li", {}, h("b", {}, "More tools. "), "Compare two players, try a what-if scenario, or check trade value.")));
 }
 // A generic mix of strong and borderline starters pulled from this season's data (not anyone's real team).
 function sampleRoster() {
