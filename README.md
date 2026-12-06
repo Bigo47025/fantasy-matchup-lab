@@ -151,4 +151,4 @@ No public free source gives these, so they are left out rather than guessed: air
 
 Released under the [MIT License](LICENSE).
 
-MIT. See [LICENSE](LICENSE).
+See [LICENSE](LICENSE).
