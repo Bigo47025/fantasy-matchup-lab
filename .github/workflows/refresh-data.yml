@@ -1,0 +1,38 @@
+name: Refresh data snapshot
+
+on:
+  schedule:
+    - cron: "17 10 * 9-12,1 *"   # daily at ~5:17 AM Eastern during the NFL season (Sep-Jan)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Pull fresh data from ESPN and Sleeper
+        run: python3 scripts/refresh_data.py
+      - name: Run the tests against the new data
+        run: |
+          python3 -m unittest discover tests
+          node --test
+      - name: Commit if the snapshot changed
+        run: |
+          if git diff --quiet -- data/snapshot.json; then
+            echo "No changes."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/snapshot.json
+            git commit -m "Refresh data snapshot"
+            git push
+          fi

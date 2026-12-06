@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fantasy Matchup Lab: NFL start/sit helper</title>
+<meta name="description" content="Grade your fantasy football players 0-100 by matchup: opponent points allowed, recent form, usage and game environment. Start/sit rankings, head-to-head compare, what-if sliders and a trade tool. A decision aid, no guarantees.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="assets/icon.svg" alt="" width="36" height="36">
+    <div>
+      <h1>Fantasy Matchup Lab</h1>
+      <p class="tag">NFL start/sit helper that grades every matchup</p>
+    </div>
+  </div>
+  <div class="controls">
+    <label>Week <select id="week" aria-label="Week"></select></label>
+    <div class="seg" id="format" role="group" aria-label="Scoring format"></div>
+  </div>
+</header>
+
+<div class="banner" id="status" role="status">Loading data…</div>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
+
+<main id="view" tabindex="-1"></main>
+
+<footer>
+  <p><strong>A decision aid, not advice.</strong> Grades are a simple model built from public stats and come with no guarantees. Unofficial fan project, not affiliated with the NFL, ESPN or Sleeper. Data: ESPN site API and Sleeper public API. <a href="https://github.com/Bigo47025/fantasy-matchup-lab">Source on GitHub</a>.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

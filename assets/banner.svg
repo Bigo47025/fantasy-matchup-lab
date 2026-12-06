@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="Fantasy Matchup Lab banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#12304a"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#31d17c"/><stop offset="1" stop-color="#8bd450"/></linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <g stroke="#31d17c" stroke-opacity=".18" stroke-width="2">
+    <path d="M0 60h1200M0 120h1200M0 180h1200M0 240h1200"/>
+    <path d="M150 0v300M300 0v300M450 0v300M600 0v300M750 0v300M900 0v300M1050 0v300"/>
+  </g>
+  <g transform="translate(90 70)">
+    <rect width="160" height="160" rx="34" fill="#0b1220" stroke="#31d17c" stroke-width="4"/>
+    <ellipse cx="80" cy="80" rx="52" ry="30" transform="rotate(-35 80 80)" fill="#c0762b"/>
+    <path d="M58 98l44-34M68 78l8 8M80 68l8 8M62 90l8 8" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="290" y="145" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="800" fill="#e8edf7">Fantasy Matchup Lab</text>
+  <text x="292" y="196" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#93a1bb">Grade every start/sit by matchup, 0 to 100</text>
+  <rect x="292" y="220" width="380" height="8" rx="4" fill="url(#g)"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">
+    <rect x="900" y="86" width="210" height="48" rx="24" fill="#31d17c"/><text x="1005" y="118" text-anchor="middle" fill="#06210f">Opponent 91</text>
+    <rect x="930" y="146" width="180" height="48" rx="24" fill="#8bd450"/><text x="1020" y="178" text-anchor="middle" fill="#06210f">Form 83</text>
+    <rect x="960" y="206" width="150" height="48" rx="24" fill="#f5b83d"/><text x="1035" y="238" text-anchor="middle" fill="#2b1e02">Game 52</text>
+  </g>
+</svg>

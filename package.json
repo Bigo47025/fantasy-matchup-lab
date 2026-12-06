@@ -1,0 +1,11 @@
+{
+  "name": "fantasy-matchup-lab",
+  "version": "1.0.0",
+  "description": "NFL fantasy start/sit helper that grades players by matchup",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "refresh": "python3 scripts/refresh_data.py"
+  }
+}
